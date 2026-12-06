@@ -39,11 +39,62 @@ This project is a smart, Wi-Fi-enabled inventory picking system using an **ESP32
 
 ```
 project/
-├── back_end.ino           # Arduino code for ESP32
-├── front_end/
-│   ├── index.html         # Website for product selection
-│   ├── script.js          # JS to handle POST request and alerts
-│   └── style.css          # Optional styling
+|   LICENSE
+|   README.md
+|
++---captures
+|       Automatic_moving_and_stacking.mp4
+|       back end working text outputs at serial monitor for debugging.png
+|       circuitary.jpg
+|       ESP32 as a back end server.png
+|       front end UI.png
+|       network request log.png
+|       side_view.jpg
+|       top_view.jpg
+|       web_operation.mp4
+|
++---code
+|   +---V0.0_Servo_Initialization
+|   |       V0.0_Servo_Initialization.ino
+|   |
+|   +---V1.0_Auto_Pick_And_Place
+|   |       V1.0_Auto_Pick_And_Place.ino
+|   |
+|   +---V1.1_Auto_Pick_And_Place_Bugs_Fixed
+|   |       V1.1_Auto_Pick_And_Place_Bugs_Fixed.ino
+|   |
+|   +---V1.2_Auto_Object_Moving_and_Stacking
+|   |       V1.2_Auto_Object_Moving_and_Stacking.ino
+|   |
+|   +---V2.0_Bluetooth_Control
+|   |       V2.0_Bluetooth_Control.ino
+|   |
+|   +---V2.1_Bluetooth_Control_Bugs_Fixed
+|   |       V2.1_Bluetooth_Control_Bugs_Fixed.ino
+|   |
+|   \---V3.0_Web_Based_Control_As_A_Back_End_Server
+|       +---back_end_on_esp32
+|       |       back_end_on_esp32.ino
+|       |
+|       \---front_end_web_page
+|           |   index.html
+|           |   script.js
+|           |   styles.css
+|           |
+|           \---Products
+|                   CH Ladies Bag.avif
+|                   HiBrew Milk Frother.jpg
+|                   JBL-Flip-5-Portable-Speaker.jpg
+|                   Knife.jpg
+|                   Watch-NF9163-5.webp
+|
++---docs
+|       LICENSE
+|       README V3.0.md
+|       README.md
+|
+\---hardware
+        Robot_Arm.png
 ```
 
 ---
@@ -52,8 +103,7 @@ project/
 
 - 1 × ESP32 Dev Module  
 - 4 × Servo Motors (SG90 / MG90 / MG90S) 
-- Step Down Linear Buck Converter 
-- Power supply for servos  
+- Step Down Linear Buck Converter  
 - Wi-Fi Router
 - Product setup
 ---
@@ -63,9 +113,6 @@ project/
 The ESP32 connects to a Wi-Fi network using **static IP**:
 
 ```cpp
-const char* ssid = "DHARMAPALA";
-const char* password = "manju@1967";
-
 IPAddress local_ip(192, 168, 1, 4);
 IPAddress gateway(192, 168, 1, 1);
 IPAddress subnet(255, 255, 255, 0);
